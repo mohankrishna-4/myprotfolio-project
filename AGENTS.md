@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All portfolio content (text, links, skills, projects) lives in `src/data/portfolio.ts`; section components only render it. Why: content must be easy to update without touching layout.
+- A link in the data that is `null` means "not provided": render it via `LinkOrSoon`/conditionals, never with a fake URL. Why: no broken or made-up links.
+- Page sections live in `src/components/portfolio/`, composed in `src/routes/index.tsx`; scroll animations go through `Reveal` in `motion-helpers.tsx`. Why: one consistent, reduced-motion-safe animation path.
+- Contact form rules live in `src/lib/contact.ts` (tested in `src/test/contact.test.ts`). Why: validation stays the same if the delivery method changes.

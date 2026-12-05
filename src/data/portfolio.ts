@@ -34,7 +34,6 @@ import {
 import { VscVscode } from "react-icons/vsc";
 import { Code2, Trophy } from "lucide-react";
 
-import photoAsset from "@/assets/mohan-krishna.webp.asset.json";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 
 export type Icon = ComponentType<{ className?: string }>;
@@ -57,7 +56,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/mohankrishna57",
   github: null as string | null,
   resumeUrl: resumeAsset.url as string | null,
-  photoUrl: photoAsset.url as string | null,
+  photoUrl: "/tinku.png",
 };
 
 export const navItems = [

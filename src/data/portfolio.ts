@@ -56,7 +56,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/mohankrishna57",
   github: null as string | null,
   resumeUrl: resumeAsset.url as string | null,
-  photoUrl: "/tinku.png",
+  photoUrl: "/Tinku.png",
 };
 
 export const navItems = [

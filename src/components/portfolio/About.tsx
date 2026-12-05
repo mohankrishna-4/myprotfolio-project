@@ -1,7 +1,7 @@
-import { aboutParagraphs, highlights, interests } from "@/data/portfolio";
+import { aboutParagraphs, highlights, interests, profile } from "@/data/portfolio";
 
 import { Reveal, SectionHeading } from "./motion-helpers";
-import { Section } from "./ui";
+import { Avatar, Section } from "./ui";
 
 export function About() {
   return (
@@ -9,6 +9,18 @@ export function About() {
       <SectionHeading title="About Me" subtitle="Get to Know Me" />
       <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
         <Reveal className="space-y-5 text-base leading-relaxed text-muted-foreground">
+          <div className="flex items-center gap-5">
+            <span className="bg-gradient-brand shadow-glow shrink-0 rounded-2xl p-0.5">
+              <Avatar
+                alt={`Portrait of ${profile.name}`}
+                className="size-28 rounded-[calc(var(--radius-2xl)-2px)] text-2xl sm:size-36"
+              />
+            </span>
+            <div className="min-w-0">
+              <p className="font-display text-xl font-semibold text-foreground">{profile.name}</p>
+              <p className="mt-1 text-sm text-primary-soft">{profile.roles[0]}</p>
+            </div>
+          </div>
           {aboutParagraphs.map((p, i) => (
             <p key={i} className={i === 0 ? "text-lg text-foreground" : undefined}>
               {p}

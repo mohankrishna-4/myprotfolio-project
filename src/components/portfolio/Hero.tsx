@@ -4,7 +4,7 @@ import { ArrowRight, Send } from "lucide-react";
 import { floatingTech, profile } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 
-import { SocialLinks, btnOutline, btnPrimary } from "./ui";
+import { Avatar, SocialLinks, btnOutline, btnPrimary } from "./ui";
 
 const container: Variants = {
   hidden: {},
@@ -61,8 +61,8 @@ function CodeCard() {
         </code>
       </pre>
       <div className="flex items-center gap-3 border-t border-border px-5 py-4">
-        <span className="bg-gradient-brand flex size-11 shrink-0 items-center justify-center rounded-full font-display text-sm font-bold text-primary-foreground">
-          {profile.initials}
+        <span className="bg-gradient-brand shrink-0 rounded-full p-0.5">
+          <Avatar eager className="size-16 rounded-full text-base sm:size-20" />
         </span>
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-foreground">{profile.name}</p>

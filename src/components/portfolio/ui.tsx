@@ -141,3 +141,36 @@ export function SocialLinks({ className }: { className?: string }) {
     </ul>
   );
 }
+
+/** Profile photo when one is provided; otherwise the initials on the brand gradient. */
+export function Avatar({
+  className,
+  eager,
+  alt = "",
+}: {
+  className?: string;
+  eager?: boolean;
+  alt?: string;
+}) {
+  return profile.photoUrl ? (
+    <img
+      src={profile.photoUrl}
+      alt={alt}
+      width={640}
+      height={640}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      className={cn("shrink-0 bg-secondary object-cover", className)}
+    />
+  ) : (
+    <span
+      aria-hidden={alt ? undefined : true}
+      className={cn(
+        "bg-gradient-brand flex shrink-0 items-center justify-center font-display font-bold text-primary-foreground",
+        className,
+      )}
+    >
+      {profile.initials}
+    </span>
+  );
+}
